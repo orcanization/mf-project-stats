@@ -1,7 +1,9 @@
 import { createModuleFederationConfig } from '@module-federation/modern-js-v3';
 
+const PLUGIN_NAME = 'project_stats';
+
 export default createModuleFederationConfig({
-  name: 'orca_plugin_project_stats',
+  name: PLUGIN_NAME,
   exposes: {
     '.': './src/components/ProviderComponent.tsx',
   },
@@ -9,4 +11,5 @@ export default createModuleFederationConfig({
     react: { singleton: true },
     'react-dom': { singleton: true },
   },
+  getPublicPath: `function(){ return window.__ORCA_API_URL__ + "/installed_plugins/${PLUGIN_NAME}/" }`,
 });
